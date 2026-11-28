@@ -1,0 +1,23 @@
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      const base = '/Sameh-Portfolio/';
+      const path = window.location.pathname;
+
+      const route = path.startsWith(base)
+        ? path.slice(base.length)
+        : '';
+
+      const redirect =
+        base + '?/' + route +
+        window.location.search +
+        window.location.hash;
+
+      window.location.replace(redirect);
+    </script>
+  </head>
+  <body></body>
+</html>

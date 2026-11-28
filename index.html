@@ -13,6 +13,25 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" />
+    
+<script>
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    const redirect = params.get('/');
+
+    if (redirect !== null) {
+      const base = '/Sameh-Portfolio/';
+      const [path, query = ''] = redirect.split('?');
+
+      window.history.replaceState(
+        null,
+        '',
+        base + path + (query ? '?' + query : '') + window.location.hash
+      );
+    }
+  })();
+</script>
+
     <script>
       // Apply saved theme/language before first paint to avoid a flash.
       try {
