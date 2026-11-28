@@ -15,36 +15,6 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" />
     
 
-<script>
-  (function () {
-    const search = window.location.search;
-
-    if (search.startsWith('?/')) {
-      const routeAndQuery = search.slice(2);
-      const queryIndex = routeAndQuery.indexOf('?');
-
-      const route = queryIndex === -1
-        ? routeAndQuery
-        : routeAndQuery.slice(0, queryIndex);
-
-      const query = queryIndex === -1
-        ? ''
-        : routeAndQuery.slice(queryIndex + 1);
-
-      const base = '/Sameh-Portfolio/';
-
-      window.history.replaceState(
-        null,
-        '',
-        base + route +
-        (query ? '?' + query : '') +
-        window.location.hash
-      );
-    }
-  })();
-</script>
-
-
     <script>
       // Apply saved theme/language before first paint to avoid a flash.
       try {
