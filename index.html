@@ -14,23 +14,36 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" />
     
+
 <script>
   (function () {
-    const params = new URLSearchParams(window.location.search);
-    const redirect = params.get('/');
+    const search = window.location.search;
 
-    if (redirect !== null) {
+    if (search.startsWith('?/')) {
+      const routeAndQuery = search.slice(2);
+      const queryIndex = routeAndQuery.indexOf('?');
+
+      const route = queryIndex === -1
+        ? routeAndQuery
+        : routeAndQuery.slice(0, queryIndex);
+
+      const query = queryIndex === -1
+        ? ''
+        : routeAndQuery.slice(queryIndex + 1);
+
       const base = '/Sameh-Portfolio/';
-      const [path, query = ''] = redirect.split('?');
 
       window.history.replaceState(
         null,
         '',
-        base + path + (query ? '?' + query : '') + window.location.hash
+        base + route +
+        (query ? '?' + query : '') +
+        window.location.hash
       );
     }
   })();
 </script>
+
 
     <script>
       // Apply saved theme/language before first paint to avoid a flash.
